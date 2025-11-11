@@ -1,0 +1,501 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #f4f4f4;
+    color: #1a1a1a;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+.header {
+    padding: 15px 20px;
+    border-bottom: 2px solid #1a1a1a;
+    background: #ffffff;
+}
+
+.header h1 {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    font-size: 13px;
+}
+
+.stat {
+    font-weight: normal;
+}
+
+.stat span {
+    font-weight: bold;
+}
+
+.game-area {
+    flex: 1;
+    position: relative;
+    background: #ffffff;
+    border-bottom: 2px solid #1a1a1a;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    display: block;
+}
+
+.click-indicator {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+}
+
+.click-indicator.active {
+    opacity: 1;
+    animation: pulse 0.6s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+.console {
+    height: 180px;
+    background: #e8e8e8;
+    border-top: 1px solid #999;
+    display: flex;
+    flex-direction: column;
+}
+
+.console-header {
+    padding: 8px 15px;
+    background: #d4d4d4;
+    border-bottom: 1px solid #999;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.console-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message {
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #999;
+    border-radius: 2px;
+}
+
+.message.alien {
+    border-left: 3px solid #1a1a1a;
+}
+
+.message .sender {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.message .text {
+    display: block;
+}
+
+.instructions {
+    padding: 10px 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #d4d4d4;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Scrollbar styling for Kindle look */
+.console-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.console-messages::-webkit-scrollbar-track {
+    background: #d4d4d4;
+}
+
+.console-messages::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.console-messages::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Status colors */
+#status.active {
+    color: #1a1a1a;
+}
+
+#status.warning {
+    color: #666;
+}
+
+#status.critical {
+    color: #000;
+    font-weight: bold;
+}
+
+/* Funeral Screen */
+.funeral-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.funeral-screen.hidden {
+    display: none;
+}
+
+.funeral-container {
+    max-width: 600px;
+    width: 90%;
+    background: #e8e8e8;
+    border: 3px solid #1a1a1a;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    z-index: 1001;
+}
+
+.funeral-header {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 10px;
+}
+
+.mother-message {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 20px 0;
+    padding: 15px;
+    background: #ffffff;
+    border: 2px solid #1a1a1a;
+    font-weight: bold;
+}
+
+.casket {
+    width: 200px;
+    height: 120px;
+    margin: 30px auto;
+    background: #d4d4d4;
+    border: 3px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.casket-text {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.casket-subtitle {
+    font-size: 11px;
+    margin-top: 8px;
+    color: #666;
+}
+
+.flowers-area {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f4f4f4;
+    border: 2px dashed #999;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.flower {
+    font-size: 40px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.2s;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+}
+
+.flower:active {
+    cursor: grabbing;
+}
+
+.flower.dragging {
+    opacity: 0.5;
+}
+
+.dropped-flowers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.dropped-flower {
+    position: absolute;
+    font-size: 40px;
+    pointer-events: none;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.funeral-button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.funeral-button:hover {
+    background: #333;
+}
+
+.funeral-button:active {
+    background: #000;
+}
+
+/* Tutorial Popup */
+.tutorial-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tutorial-popup.hidden {
+    display: none;
+}
+
+.tutorial-container {
+    max-width: 500px;
+    width: 90%;
+    background: #ffffff;
+    border: 3px solid #1a1a1a;
+    padding: 30px;
+    text-align: center;
+}
+
+.tutorial-header {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1a1a1a;
+}
+
+.tutorial-content {
+    margin: 25px 0;
+}
+
+.tutorial-title {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.tutorial-text {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+    padding: 0 10px;
+}
+
+.tutorial-button {
+    margin-top: 25px;
+    padding: 12px 40px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.tutorial-button:hover {
+    background: #333;
+}
+
+.tutorial-button:active {
+    background: #000;
+}
+
+/* Victory Screen */
+.victory-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.victory-screen.hidden {
+    display: none;
+}
+
+.victory-container {
+    max-width: 600px;
+    width: 90%;
+    background: #f4f4f4;
+    border: 4px solid #1a1a1a;
+    padding: 40px;
+    text-align: center;
+}
+
+.victory-header {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #1a1a1a;
+    padding-bottom: 15px;
+}
+
+.victory-message {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #e8e8e8;
+    border: 2px solid #1a1a1a;
+}
+
+.victory-stats {
+    margin: 30px 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 2px solid #1a1a1a;
+}
+
+.stat-line {
+    font-size: 15px;
+    margin: 12px 0;
+    letter-spacing: 0.5px;
+}
+
+.stat-line span {
+    font-weight: bold;
+}
+
+.alien-final-message {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 25px 0;
+    padding: 20px;
+    background: #e8e8e8;
+    border: 2px solid #1a1a1a;
+    font-style: italic;
+}
+
+.victory-button {
+    margin-top: 25px;
+    padding: 15px 40px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.victory-button:hover {
+    background: #333;
+}
+
+.victory-button:active {
+    background: #000;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien Navigation System</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NAVIGATION PROTOCOL: ASTEROID FIELD THETA-7</h1>
+            <div class="stats">
+                <span class="stat">HULL: <span id="hull">100</span>%</span>
+                <span class="stat">DISTANCE: <span id="distance">0</span>m</span>
+                <span class="stat">STATUS: <span id="status">ACTIVE</span></span>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+            <div id="clickIndicator" class="click-indicator"></div>
+        </div>
+
+        <div class="console">
+            <div class="console-header">ALIEN VESSEL COMMS</div>
+            <div class="console-messages" id="messages">
+                <div class="message alien">
+                    <span class="sender">ZAR'VOTH:</span>
+                    <span class="text">Human navigator detected. Guide our vessel through this primitive obstacle field. Do not fail us.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>CLICK anywhere on the navigation field to direct the alien vessel</p>
+        </div>
+    </div>
+
+    <!-- Tutorial Popup -->
+    <div id="tutorialPopup" class="tutorial-popup hidden">
+        <div class="tutorial-container">
+            <div class="tutorial-header" id="tutorialHeader">NEW HAZARD DETECTED</div>
+            <div class="tutorial-content">
+                <div class="tutorial-title" id="tutorialTitle">GRAVITY WELLS</div>
+                <div class="tutorial-text" id="tutorialText">
+                    Dark circular zones that pull your ship toward their center. Avoid getting dragged into asteroids!
+                    <br><br>
+                    The closer you are, the stronger the pull.
+                </div>
+            </div>
+            <button class="tutorial-button" id="tutorialButton">CONTINUE</button>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victoryScreen" class="victory-screen hidden">
+        <div class="victory-container">
+            <div class="victory-header">MISSION COMPLETE</div>
+            <div class="victory-message">
+                ALL SECTORS NAVIGATED SUCCESSFULLY
+            </div>
+            <div class="victory-stats">
+                <div class="stat-line">FINAL HULL INTEGRITY: <span id="finalHull">100</span>%</div>
+                <div class="stat-line">TOTAL DISTANCE: <span id="finalDistance">0</span>m</div>
+                <div class="stat-line">LEVELS COMPLETED: 8/8</div>
+            </div>
+            <div class="alien-final-message" id="alienFinalMessage">
+                You have proven yourself... adequate. We acknowledge your contribution to our survival, human.
+            </div>
+            <button class="victory-button" id="playAgainButton">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Funeral Screen -->
+    <div id="funeralScreen" class="funeral-screen hidden">
+        <div class="funeral-container">
+            <div class="funeral-header">MEMORIAL SERVICE</div>
+            <div class="mother-message" id="motherMessage">
+                You KILLED my son! INCOMPETENT human!
+            </div>
+            <div class="casket">
+                <div class="casket-text">ZAR'VOTH</div>
+                <div class="casket-subtitle">Victim of Human Incompetence</div>
+            </div>
+            <div class="flowers-area" id="flowersArea">
+                <div class="flower" draggable="true" data-flower="1">✿</div>
+                <div class="flower" draggable="true" data-flower="2">✿</div>
+                <div class="flower" draggable="true" data-flower="3">✿</div>
+                <div class="flower" draggable="true" data-flower="4">✿</div>
+                <div class="flower" draggable="true" data-flower="5">✿</div>
+                <div class="flower" draggable="true" data-flower="6">✿</div>
+            </div>
+            <button class="funeral-button" id="continueButton">CONTINUE [RESTART LEVEL]</button>
+        </div>
+        <div class="dropped-flowers" id="droppedFlowers"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
